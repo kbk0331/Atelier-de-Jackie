@@ -111,6 +111,10 @@ h1{font-size:23px; font-weight:700; letter-spacing:-.035em; line-height:1.25}
 .chip.is-done .chip-st{color:var(--muted)}
 .chip.skeleton{color:var(--muted); background:#fbfbfd; border-style:dashed}
 
+.chip-av.a-lavender{background:#efeaff; color:#5f4bd8}
+.chip-av.a-pink{background:var(--pink-soft); color:#c05f8c}
+.chip-av.a-mint{background:var(--mint-soft); color:#2a9077}
+.chip-av.a-sky{background:var(--sky-soft); color:#4d7fc9}
 .a-lavender .chip-av{background:#efeaff; color:#5f4bd8}
 .a-pink .chip-av{background:var(--pink-soft); color:#c05f8c}
 .a-mint .chip-av{background:var(--mint-soft); color:#2a9077}
@@ -825,6 +829,7 @@ const AGENT_META = {
   chatgpt: { name: "챗지피티 (ChatGPT)", initial: "C", role: "콘텐츠 내용 더블체크",           accent: "mint" },
   bird:    { name: "버드 (Naver Bird)", initial: "B", role: "블로그 제작 · 자동 임시저장",     accent: "sky" }
 };
+const AGENT_ORDER = ["haeyi", "muse", "chatgpt", "bird"];
 const SENDERS = [
   { id: "president", name: "대표(나)", initial: "대", accent: "lavender" },
   { id: "haeyi",     name: "해이",     initial: "ㅎ", accent: "lavender" },
@@ -902,6 +907,10 @@ const relTime = (v) => {
   if (mins < 1440) return Math.floor(mins / 60) + "시간 전";
   return new Intl.DateTimeFormat("ko-KR", { month: "numeric", day: "numeric", timeZone: TZ }).format(d);
 };
+const sortAgents = (list) => [...list].sort((a, b) => {
+  const ia = AGENT_ORDER.indexOf(a.id), ib = AGENT_ORDER.indexOf(b.id);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
 const uid = () => "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const isToday = (v) => { const d = toDate(v); return !!d && dayKey(d) === dayKey(new Date()); };
 
@@ -982,7 +991,7 @@ function renderChips() {
     el.innerHTML = Object.keys(AGENT_META).map((id) => `<span class="chip skeleton">${esc(AGENT_META[id].name)} 불러오는 중</span>`).join("");
     return;
   }
-  el.innerHTML = state.agents.map((a) => {
+  el.innerHTML = sortAgents(state.agents).map((a) => {
     const m = AGENT_META[a.id] || { name: a.name || a.id, initial: "·", accent: "sky" };
     const st = STATUS[a.status] || STATUS.idle;
     return `<button class="chip a-${esc(m.accent)} is-${st.cls}" data-action="open-status" data-id="${esc(a.id)}" title="${esc(m.role)} 상태 바꾸기">
@@ -1058,7 +1067,7 @@ function renderFloor() {
     </div>
   </div>`;
 
-  const desks = state.agents.map((a) => {
+  const desks = sortAgents(state.agents).map((a) => {
     const m = AGENT_META[a.id] || { name: a.name || a.id, initial: "·", accent: "sky", role: "" };
     const st = STATUS[a.status] || STATUS.idle;
     return `<div class="desk" role="button" tabindex="0" data-action="open-status" data-id="${esc(a.id)}">
