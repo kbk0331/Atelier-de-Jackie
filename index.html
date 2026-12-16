@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아틀리에 드 재키 · Atelier de Jackie</title>
+<meta name="description" content="김보경 대표의 1인 AI 오피스 — 해이·뮤즈·챗지피티·버드가 함께 일하는 실시간 협업 대시보드">
+<meta name="theme-color" content="#f6f6f8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%237c6cf0'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='white' font-family='Georgia,serif'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f8; --card:#fff; --line:#eaeaf0; --line-2:#e0e0e8;
+  --ink:#26232f; --ink-2:#57536a; --muted:#8d899c;
+  --accent:#7c6cf0; --accent-ink:#5a48d6; --accent-soft:#f2efff;
+  --pink:#dd85ae; --pink-soft:#fdf1f6;
+  --mint:#38ab8d; --mint-soft:#ecf8f4;
+  --sky:#6c9ce0; --sky-soft:#eff4fd;
+  --amber:#bd8b3d; --amber-soft:#fdf6e9;
+  --r:18px; --sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(22,20,40,.04),0 10px 26px -22px rgba(22,20,40,.28);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:15px; line-height:1.55; letter-spacing:-.01em; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer}
+input{font-family:inherit; font-size:inherit; color:inherit}
+ul{margin:0; padding:0; list-style:none}
+.muted{color:var(--muted); font-size:12.5px}
+
+.wrap{max-width:1060px; margin:0 auto; padding:26px 18px 72px; display:flex; flex-direction:column; gap:14px}
+
+/* ---------- card base ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 24px 22px}
+.hero-top{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:13px; min-width:0}
+.mark{
+  width:44px; height:44px; border-radius:14px; flex:none; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent-ink);
+  font-family:'Cormorant Garamond',Georgia,serif; font-size:25px; font-weight:600; line-height:1;
+  border:1px solid #e7e1ff;
+}
+.eyebrow{font-size:9.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:2px}
+h1{font-size:23px; font-weight:700; letter-spacing:-.035em; line-height:1.25}
+.hero-pill{
+  margin-left:auto; display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px;
+  border:1px solid var(--line); border-radius:999px; background:#fcfcfd;
+  font-size:11.5px; color:var(--ink-2); white-space:nowrap;
+}
+.pill-dot{width:6px; height:6px; border-radius:50%; background:var(--mint); flex:none}
+.hero-pill[data-state="local"] .pill-dot{background:var(--amber)}
+.hero-pill[data-state="connecting"] .pill-dot{background:var(--line-2)}
+.hero-sub{margin-top:16px; font-size:13.5px; color:var(--ink-2)}
+.hero-line{margin-top:3px; font-size:13.5px; color:var(--muted)}
+.hero-badge{
+  margin-top:14px; display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap;
+  padding:6px 12px; border-radius:999px; background:#fafafc; border:1px solid var(--line);
+  font-size:12px; color:var(--ink-2);
+}
+.hero-badge b{color:var(--ink); font-weight:700}
+.dot-live{width:6px; height:6px; border-radius:50%; background:var(--mint); flex:none}
+.badge-sep{width:1px; height:10px; background:var(--line-2)}
+
+/* ---------- panel ---------- */
+.panel{padding:20px 20px 18px}
+.panel-head{display:flex; align-items:flex-start; gap:12px; justify-content:space-between}
+.panel-head h2{font-size:15px; font-weight:700; letter-spacing:-.02em}
+.panel-head .muted{margin-top:3px}
+.ghost-btn{
+  display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 11px; flex:none;
+  background:#fff; border:1px solid var(--line-2); border-radius:9px;
+  font-size:11.5px; color:var(--ink-2); font-weight:500; transition:.15s;
+}
+.ghost-btn:hover{border-color:#cfc7f5; color:var(--accent-ink); background:var(--accent-soft)}
+
+.metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:16px}
+.metric{
+  background:#fbfbfd; border:1px solid #f1f1f6; border-radius:12px;
+  padding:12px 8px; text-align:center; min-width:0;
+}
+.metric-num{display:block; font-size:20px; font-weight:700; letter-spacing:-.04em; line-height:1.2}
+.metric-num em{font-style:normal; font-size:12px; color:var(--muted); font-weight:500; margin-left:1px}
+.metric-label{display:block; margin-top:2px; font-size:11px; color:var(--muted); white-space:nowrap}
+
+.chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+.chip{
+  display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 11px 0 9px;
+  background:#fff; border:1px solid var(--line); border-radius:999px; font-size:12px; color:var(--ink-2);
+  transition:.15s;
+}
+.chip:hover{border-color:#d6d0f7; box-shadow:0 1px 6px -2px rgba(120,100,230,.25)}
+.chip-av{
+  width:18px; height:18px; border-radius:6px; display:grid; place-items:center; flex:none;
+  font-size:10px; font-weight:700; letter-spacing:0;
+}
+.chip-name{font-weight:500; white-space:nowrap}
+.chip-st{display:inline-flex; align-items:center; gap:4px; color:var(--muted); font-size:11.5px; white-space:nowrap}
+.chip-st i{width:5px; height:5px; border-radius:50%; background:currentColor; display:inline-block}
+.chip.is-working .chip-st{color:var(--mint)}
+.chip.is-idle .chip-st{color:var(--amber)}
+.chip.is-done .chip-st{color:var(--muted)}
+.chip.skeleton{color:var(--muted); background:#fbfbfd; border-style:dashed}
+
+.a-lavender .chip-av{background:#efeaff; color:#5f4bd8}
+.a-pink .chip-av{background:var(--pink-soft); color:#c05f8c}
+.a-mint .chip-av{background:var(--mint-soft); color:#2a9077}
+.a-sky .chip-av{background:var(--sky-soft); color:#4d7fc9}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex; gap:6px; overflow-x:auto; padding:2px 1px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none; height:34px; padding:0 14px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; color:var(--ink-2); font-size:12.5px; font-weight:500; white-space:nowrap; transition:.15s;
+}
+.tab:hover{border-color:var(--line-2); color:var(--ink)}
+.tab.is-active{background:var(--accent-soft); border-color:#ded6ff; color:var(--accent-ink); font-weight:600}
+
+/* ---------- views ---------- */
+.view{display:none; flex-direction:column; gap:14px}
+.view.is-active{display:flex}
+.view-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.view-head h3{font-size:15px; font-weight:700; letter-spacing:-.02em}
+.view-head .muted{margin-top:3px}
+.soft-pill{
+  display:inline-flex; align-items:center; height:26px; padding:0 10px; flex:none;
+  background:#fafafc; border:1px solid var(--line); border-radius:999px; font-size:11.5px; color:var(--ink-2);
+}
+.view-card{padding:22px}
+.section-hair{height:1px; background:var(--line); margin:16px 0}
+
+/* ---------- chat ---------- */
+.chat{padding:0; overflow:hidden}
+.chat-head{display:flex; align-items:center; gap:11px; padding:16px 18px; border-bottom:1px solid var(--line)}
+.hash{
+  width:32px; height:32px; border-radius:10px; flex:none; display:grid; place-items:center;
+  background:var(--accent-soft); color:var(--accent-ink); font-weight:700; font-size:15px;
+}
+.chat-head h3{font-size:13.5px; font-weight:700}
+.chat-head .muted{font-size:11px; margin-top:1px}
+.live-pill{
+  margin-left:auto; display:inline-flex; align-items:center; gap:5px; height:22px; padding:0 8px;
+  border-radius:999px; background:var(--mint-soft); color:#24866c; font-size:10px; font-weight:700; letter-spacing:.06em;
+}
+.live-pill i{width:5px; height:5px; border-radius:50%; background:#38ab8d}
+.live-pill[data-state="local"]{background:var(--amber-soft); color:var(--amber)}
+.live-pill[data-state="local"] i{background:var(--amber)}
+
+.chat-body{padding:16px 18px 4px; max-height:min(56vh,540px); overflow-y:auto; overscroll-behavior:contain}
+.chat-body::-webkit-scrollbar{width:6px}
+.chat-body::-webkit-scrollbar-thumb{background:#e4e3ec; border-radius:99px}
+.day-div{display:flex; justify-content:center; margin:6px 0 14px}
+.day-div span{font-size:10.5px; color:var(--muted); background:#f7f7fa; border-radius:999px; padding:3px 10px}
+
+.msg{display:flex; gap:9px; margin-bottom:15px}
+.msg-av{
+  width:26px; height:26px; border-radius:9px; flex:none; display:grid; place-items:center;
+  font-size:11px; font-weight:700; margin-top:1px;
+}
+.msg-col{min-width:0; max-width:86%}
+.msg-name{display:block; font-size:11px; color:var(--muted); margin-bottom:4px}
+.msg-name em{font-style:normal; font-size:9.5px; color:var(--accent-ink); background:var(--accent-soft); border-radius:4px; padding:1px 4px; margin-left:4px}
+.bubble{
+  background:#f7f7fa; border:1px solid #f0f0f5; border-radius:13px; border-top-left-radius:4px;
+  padding:9px 12px; font-size:13px; line-height:1.6; color:var(--ink-2); word-break:break-word; white-space:pre-wrap;
+}
+.msg-time{display:block; font-size:10px; color:#b3afbf; margin-top:4px}
+.msg.is-me .bubble{background:var(--accent-soft); border-color:#e5dfff; color:#40387a}
+.msg.is-me .msg-av{background:#efeaff; color:#5f4bd8}
+
+.msg.a-lavender .msg-av{background:#efeaff; color:#5f4bd8}
+.msg.a-pink .msg-av{background:var(--pink-soft); color:#c05f8c}
+.msg.a-mint .msg-av{background:var(--mint-soft); color:#2a9077}
+.msg.a-sky .msg-av{background:var(--sky-soft); color:#4d7fc9}
+
+.composer{border-top:1px solid var(--line); padding:12px 16px 14px; background:#fdfdfe}
+.sender-row{display:flex; gap:5px; overflow-x:auto; padding-bottom:8px; scrollbar-width:none}
+.sender-row::-webkit-scrollbar{display:none}
+.sender{
+  flex:none; display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 10px;
+  border-radius:999px; border:1px solid var(--line); background:#fff; font-size:11.5px; color:var(--ink-2); transition:.15s;
+}
+.sender i{font-style:normal; font-size:10px; font-weight:700; opacity:.85}
+.sender.is-active{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+.tag-row{display:flex; gap:5px; flex-wrap:wrap; padding-bottom:9px}
+.tag{
+  height:24px; padding:0 9px; border-radius:999px; border:1px dashed #e2dff0; background:#fff;
+  font-size:11px; color:var(--ink-2);
+}
+.tag:hover{background:var(--accent-soft); border-color:#cfc7f5; color:var(--accent-ink)}
+.input-row{display:flex; gap:8px}
+.input-row input{
+  flex:1; min-width:0; height:40px; padding:0 14px; border-radius:11px;
+  border:1px solid var(--line-2); background:#fff; font-size:13px; outline:none; transition:.15s;
+}
+.input-row input:focus{border-color:#c4b8f8; box-shadow:0 0 0 3px #f3efff}
+.input-row input::placeholder{color:#b6b2c2}
+.send-btn{
+  flex:none; height:40px; padding:0 18px; border-radius:11px; border:0;
+  background:var(--accent); color:#fff; font-size:13px; font-weight:600; transition:.15s;
+}
+.send-btn:hover{background:var(--accent-ink)}
+
+/* ---------- floor plan ---------- */
+.floor{padding:16px; border-radius:14px; background:#fbfbfd; border:1px solid #f0f0f5}
+.room{
+  background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; position:relative;
+}
+.room-label{font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.ceo{margin-bottom:10px; border-color:#e8e2ff; background:linear-gradient(180deg,#fcfbff,#fff)}
+.ceo-inner{display:flex; align-items:center; gap:12px; margin-top:10px; flex-wrap:wrap}
+.ceo-av{
+  width:40px; height:40px; border-radius:12px; flex:none; display:grid; place-items:center;
+  background:#fff; border:1px solid #e8e2ff; font-size:18px;
+}
+.ceo h4{font-size:14px; font-weight:700}
+.room-task{font-size:12px; color:var(--ink-2); margin-top:2px}
+.ceo-stats{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
+.mini-stat{background:#fafafc; border:1px solid var(--line); border-radius:8px; padding:4px 9px; font-size:11px; color:var(--ink-2)}
+.mini-stat b{font-weight:700; color:var(--ink)}
+
+.desk-grid{display:grid; grid-template-columns:1fr; gap:10px}
+.desk{
+  background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; text-align:left;
+  transition:.15s; width:100%;
+}
+.desk:hover{border-color:#d9d2fb; box-shadow:0 2px 10px -6px rgba(110,90,220,.4)}
+.desk-top{display:flex; align-items:center; gap:10px}
+.desk-av{width:32px; height:32px; border-radius:10px; flex:none; display:grid; place-items:center; font-size:12px; font-weight:700}
+.desk .a-lavender.desk-av{background:#efeaff; color:#5f4bd8}
+.desk .a-pink.desk-av{background:var(--pink-soft); color:#c05f8c}
+.desk .a-mint.desk-av{background:var(--mint-soft); color:#2a9077}
+.desk .a-sky.desk-av{background:var(--sky-soft); color:#4d7fc9}
+.desk-id{min-width:0}
+.desk-id h4{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.desk-id p{font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.status-pill{
+  margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 8px;
+  border-radius:999px; font-size:10.5px; font-weight:600;
+}
+.status-pill i{width:5px; height:5px; border-radius:50%; background:currentColor}
+.status-pill.working{background:var(--mint-soft); color:#24866c}
+.status-pill.idle{background:var(--amber-soft); color:var(--amber)}
+.status-pill.done{background:#f4f4f8; color:#8d899c}
+.desk-screen{
+  margin-top:10px; background:#fbfbfd; border:1px solid #f2f2f7; border-radius:10px; padding:9px 11px;
+  min-height:54px;
+}
+.screen-label{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:#b0acbd; font-weight:600}
+.desk-screen p{font-size:12px; color:var(--ink-2); margin-top:3px; line-height:1.5}
+.desk-foot{display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:10px; color:#b0acbd}
+
+/* ---------- president / lists ---------- */
+.progress{height:5px; border-radius:99px; background:#f1f1f6; overflow:hidden; margin-top:14px}
+.progress span{display:block; height:100%; border-radius:99px; background:var(--accent); transition:width .3s}
+.todo-list{margin-top:14px; display:flex; flex-direction:column}
+.todo{display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid #f4f4f8}
+.todo:last-child{border-bottom:0}
+.todo .check{
+  width:19px; height:19px; border-radius:6px; border:1.5px solid #d8d6e2; background:#fff; flex:none;
+  display:grid; place-items:center; padding:0; transition:.15s;
+}
+.todo .check:hover{border-color:var(--accent)}
+.todo.done .check{background:var(--accent); border-color:var(--accent)}
+.todo.done .check::after{content:''; width:9px; height:5px; border-left:1.8px solid #fff; border-bottom:1.8px solid #fff; transform:rotate(-45deg) translateY(-1px)}
+.todo-main{flex:1; min-width:0}
+.todo-main p{font-size:13px; color:var(--ink); word-break:break-word}
+.todo.done .todo-main p{color:#a8a4b6; text-decoration:line-through}
+.todo-meta{font-size:10.5px; color:#b3afbf}
+.icon-btn{
+  width:26px; height:26px; flex:none; border-radius:8px; border:1px solid transparent; background:transparent;
+  color:#c3bfcd; font-size:12px; line-height:1; display:grid; place-items:center; transition:.15s;
+}
+.icon-btn:hover{background:#fdf2f5; border-color:#f6dfe8; color:#c05f8c}
+
+.add-row{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+.add-row input, .add-row select{
+  flex:1; min-width:140px; height:38px; padding:0 12px; border-radius:10px;
+  border:1px solid var(--line-2); background:#fff; font-size:12.5px; outline:none; transition:.15s;
+}
+.add-row select{flex:none; width:auto; padding-right:8px; color:var(--ink-2)}
+.add-row input:focus{border-color:#c4b8f8; box-shadow:0 0 0 3px #f3efff}
+.add-row input::placeholder{color:#b6b2c2}
+.add-btn{
+  flex:none; height:38px; padding:0 15px; border-radius:10px; border:1px solid #e6e2ff;
+  background:var(--accent-soft); color:var(--accent-ink); font-size:12.5px; font-weight:600;
+}
+.add-btn:hover{background:#e9e3ff}
+
+/* ---------- boards ---------- */
+.board{display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px}
+.item-card{display:flex; gap:12px; border:1px solid var(--line); border-radius:13px; padding:13px}
+.item-thumb{
+  width:54px; height:54px; flex:none; border-radius:11px; display:grid; place-items:center;
+  font-size:20px; background:#fafafc; border:1px solid #f1f1f6;
+}
+.item-body{min-width:0; flex:1}
+.item-head{display:flex; align-items:flex-start; gap:8px}
+.item-head h4{flex:1; font-size:12.5px; font-weight:600; line-height:1.45; word-break:break-word}
+.steps{display:flex; align-items:center; gap:0; margin-top:9px; flex-wrap:wrap}
+.step{
+  display:inline-flex; align-items:center; gap:4px; height:22px; padding:0 7px; border-radius:999px;
+  border:1px solid transparent; background:transparent; font-size:10.5px; color:#b0acbd;
+}
+.step i{width:4px; height:4px; border-radius:50%; background:currentColor}
+.step.is-done{color:#a5a1b4}
+.step.is-now{background:var(--accent-soft); border-color:#e5dfff; color:var(--accent-ink); font-weight:600}
+.step:hover{background:#f7f7fa; color:var(--ink-2)}
+.step-arrow{color:#e3e1ea; font-size:10px}
+.item-foot{display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap}
+.check-pill{
+  display:inline-flex; align-items:center; gap:4px; height:23px; padding:0 8px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; font-size:10.5px; color:var(--ink-2);
+}
+.check-pill:hover{border-color:#cfe9e1}
+.check-pill.is-ok{background:var(--mint-soft); border-color:#d9f0e9; color:#24866c; font-weight:600}
+.item-time{font-size:10px; color:#b3afbf; margin-left:auto}
+.empty{
+  padding:26px 12px; text-align:center; color:var(--muted); font-size:12.5px;
+  border:1px dashed #e6e4ee; border-radius:13px;
+}
+
+/* ---------- daily ---------- */
+.daily-grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px}
+.daily-card{border:1px solid var(--line); border-radius:13px; padding:14px}
+.daily-head{display:flex; align-items:center; gap:8px}
+.daily-head h4{font-size:12.5px; font-weight:700; flex:1}
+.daily-emoji{
+  width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:13px;
+  background:#fafafc; border:1px solid #f1f1f6; flex:none;
+}
+.daily-count{font-size:10.5px; color:var(--muted)}
+.daily-list{margin-top:9px; display:flex; flex-direction:column}
+.daily-item{display:flex; align-items:flex-start; gap:8px; padding:7px 0; border-bottom:1px solid #f6f6f9}
+.daily-item:last-child{border-bottom:0}
+.daily-item .check{
+  width:16px; height:16px; border-radius:5px; border:1.5px solid #d8d6e2; background:#fff; flex:none;
+  margin-top:1px; display:grid; place-items:center; padding:0;
+}
+.daily-item.done .check{background:var(--mint); border-color:var(--mint)}
+.daily-item.done .check::after{content:''; width:8px; height:4px; border-left:1.6px solid #fff; border-bottom:1.6px solid #fff; transform:rotate(-45deg) translateY(-1px)}
+.daily-item p{font-size:12px; color:var(--ink-2); flex:1; word-break:break-word}
+.daily-item.done p{color:#a8a4b6; text-decoration:line-through}
+.daily-item .icon-btn{width:22px; height:22px; font-size:10px}
+
+/* ---------- note card ---------- */
+.note{padding:18px 20px}
+.note h4{font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:6px}
+.note p{font-size:12.5px; color:var(--ink-2); margin-top:8px; line-height:1.65}
+.note .who{font-size:10.5px; color:var(--muted); margin-top:8px}
+.two-col{display:grid; gap:14px}
+
+/* ---------- banner ---------- */
+.banner{
+  display:none; gap:10px; align-items:flex-start; margin:0 0 2px;
+  background:#fff8f9; border:1px solid #f7dfe6; border-radius:14px; padding:13px 14px;
+}
+.banner.is-on{display:flex}
+.banner-icon{
+  width:22px; height:22px; border-radius:7px; flex:none; display:grid; place-items:center;
+  background:#fdeef3; color:#c05f8c; font-size:12px; font-weight:700;
+}
+.banner-body{flex:1; min-width:0}
+.banner-body strong{display:block; font-size:12.5px; color:#8f4162}
+.banner-body p{font-size:11.5px; color:#9c7284; margin-top:2px; line-height:1.6}
+.banner code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; background:#fff; border:1px solid #f3dfe6; border-radius:4px; padding:1px 4px; color:#8f4162}
+.banner-close{border:0; background:transparent; color:#c9a3b2; font-size:13px; line-height:1; padding:2px}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed; inset:0; background:rgba(30,27,45,.34); backdrop-filter:blur(2px);
+  display:none; align-items:flex-end; justify-content:center; z-index:50; padding:0;
+}
+.overlay.is-on{display:flex}
+.modal{
+  background:#fff; width:100%; max-width:720px; max-height:90vh; border-radius:20px 20px 0 0;
+  display:flex; flex-direction:column; box-shadow:0 -10px 40px rgba(20,18,40,.18);
+}
+.modal-head{display:flex; align-items:flex-start; gap:12px; padding:20px 22px 14px; border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:15px; font-weight:700}
+.modal-head .muted{margin-top:2px}
+.modal-body{padding:18px 22px 26px; overflow-y:auto}
+.modal-section{margin-bottom:22px}
+.modal-section:last-child{margin-bottom:0}
+.modal-section h4{font-size:12px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:6px; margin-bottom:8px}
+.modal-section p{font-size:12px; color:var(--ink-2); line-height:1.7}
+.modal-section p + p{margin-top:6px}
+.code-wrap{position:relative; margin-top:8px}
+pre{
+  margin:0; background:#fafafc; border:1px solid #f0f0f5; border-radius:10px; padding:12px 13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; line-height:1.65;
+  color:#4a465c; overflow-x:auto; white-space:pre;
+}
+.copy-btn{
+  position:absolute; top:7px; right:7px; height:22px; padding:0 8px; border-radius:6px;
+  border:1px solid var(--line); background:#fff; font-size:10px; color:var(--ink-2);
+}
+.copy-btn:hover{border-color:#cfc7f5; color:var(--accent-ink)}
+.col-table{width:100%; border-collapse:collapse; margin-top:8px; font-size:11.5px}
+.col-table th, .col-table td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top}
+.col-table th{background:#fafafc; font-weight:600; color:var(--ink); font-size:11px}
+.col-table td{color:var(--ink-2)}
+.col-table code{font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--accent-ink)}
+.tag-inline{display:inline-block; font-size:10px; padding:1px 6px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); margin-left:4px}
+
+/* status sheet */
+.sheet{max-width:420px; border-radius:20px; margin:0 auto 16px}
+.sheet-body{padding:8px 18px 20px}
+.status-options{display:flex; flex-direction:column; gap:6px; margin-top:6px}
+.status-opt{
+  display:flex; align-items:center; gap:9px; height:44px; padding:0 13px; border-radius:11px;
+  border:1px solid var(--line); background:#fff; font-size:13px; color:var(--ink-2); text-align:left;
+}
+.status-opt:hover{background:#fafafc}
+.status-opt.is-on{background:var(--accent-soft); border-color:#e0d9ff; color:var(--accent-ink); font-weight:600}
+.status-opt i{width:7px; height:7px; border-radius:50%; background:currentColor}
+.status-opt.working i{color:var(--mint)} .status-opt.idle i{color:var(--amber)} .status-opt.done i{color:#9c98aa}
+.status-opt .opt-note{margin-left:auto; font-size:10.5px; color:var(--muted); font-weight:400}
+
+/* toast */
+.toast{
+  position:fixed; left:50%; bottom:22px; transform:translate(-50%,14px); z-index:80;
+  background:#2c2937; color:#fff; font-size:12px; padding:9px 15px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:.22s; max-width:calc(100% - 32px); text-align:center;
+}
+.toast.is-on{opacity:1; transform:translate(-50%,0)}
+
+footer{text-align:center; font-size:11px; color:#b3afbf; padding:8px 0 0; line-height:1.8}
+footer b{color:#9d99aa; font-weight:600}
+
+@media (min-width:640px){
+  .wrap{padding:34px 26px 90px; gap:16px}
+  .hero{padding:30px 30px 26px}
+  h1{font-size:26px}
+  .panel{padding:24px 24px 20px}
+  .view-card{padding:26px}
+  .metric-num{font-size:23px}
+  .metric-label{font-size:11.5px}
+  .desk-grid{grid-template-columns:1fr 1fr}
+  .board{grid-template-columns:1fr 1fr}
+  .daily-grid{grid-template-columns:1fr 1fr}
+  .overlay{align-items:center; padding:24px}
+  .modal{border-radius:20px; max-height:86vh}
+  .sheet{margin:0}
+  .chat-body{padding:20px 24px 6px}
+  .composer{padding:14px 22px 16px}
+  .chat-head{padding:18px 22px}
+}
+@media (min-width:900px){
+  .two-col{grid-template-columns:1.6fr 1fr; align-items:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="banner" id="banner" role="status">
+    <div class="banner-icon">!</div>
+    <div class="banner-body" id="bannerBody"></div>
+    <button class="banner-close" data-action="close-banner" aria-label="안내 닫기">✕</button>
+  </div>
+
+  <header class="card hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="mark">A</div>
+        <div>
+          <p class="eyebrow">Atelier de Jackie</p>
+          <h1>아틀리에 드 재키</h1>
+        </div>
+      </div>
+      <div class="hero-pill" id="connPill" data-state="connecting">
+        <span class="pill-dot"></span><span id="connText">연결 중…</span>
+      </div>
+    </div>
+    <p class="hero-sub">김보경 대표의 1인 AI 오피스</p>
+    <p class="hero-line">해이·뮤즈·챗지피티·버드가 함께 일하고 있어요</p>
+    <div class="hero-badge">
+      <span class="dot-live"></span>근무 중 <b id="hdrWorking">–</b>명 · 대표 김보경 + AI 4명
+      <span class="badge-sep"></span><span id="hdrToday">오늘 맡긴 일 –</span>
+    </div>
+  </header>
+
+  <section class="card panel">
+    <div class="panel-head">
+      <div>
+        <h2>AI 비서 4명이 사무실에 있어요</h2>
+        <p class="muted">이름을 누르면 ‘일하는 중 · 대기 · 완료’로 상태를 바꿀 수 있어요</p>
+      </div>
+      <button class="ghost-btn" data-action="open-guide">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+        AI 연동 가이드
+      </button>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="chips" id="agentChips"></div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="오피스 탭">
+    <button class="tab is-active" role="tab" data-action="tab" data-tab="chat" aria-selected="true">사내 채팅방</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="floor" aria-selected="false">전체 평면도</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="president" aria-selected="false">대표실</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="instagram" aria-selected="false">인스타 · 뮤즈</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="blog" aria-selected="false">블로그 · 버드</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="daily" aria-selected="false">일상 · 해이</button>
+  </nav>
+
+  <!-- 사내 채팅방 -->
+  <section class="view is-active" data-view="chat" role="tabpanel">
+    <div class="card chat">
+      <div class="chat-head">
+        <div class="hash">#</div>
+        <div>
+          <h3>아틀리에 드 재키</h3>
+          <p class="muted">부서원 5명 · 대표 김보경 · 실시간 협업 메모</p>
+        </div>
+        <span class="live-pill" id="livePill" data-state="connecting"><i></i><span id="liveText">연결 중</span></span>
+      </div>
+      <div class="chat-body" id="chatBody"></div>
+      <div class="composer">
+        <div class="sender-row" id="senderRow"></div>
+        <div class="tag-row" id="tagRow"></div>
+        <form class="input-row" id="composerForm">
+          <input id="msgInput" type="text" autocomplete="off" maxlength="600" placeholder="선택한 직원/대표 이름으로 협업 메모를 남기세요">
+          <button type="submit" class="send-btn">올리기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 전체 평면도 -->
+  <section class="view" data-view="floor" role="tabpanel">
+    <div class="card view-card">
+      <div class="view-head">
+        <div>
+          <h3>전체 평면도</h3>
+          <p class="muted">대표실과 AI 4명의 데스크 · 지금 무엇을 하고 있는지 한눈에</p>
+        </div>
+        <span class="soft-pill" id="floorSummary">–</span>
+      </div>
+      <div class="section-hair"></div>
+      <div id="floorWrap"></div>
+    </div>
+  </section>
+
+  <!-- 대표실 -->
+  <section class="view" data-view="president" role="tabpanel">
+    <div class="two-col">
+      <div class="card view-card">
+        <div class="view-head">
+          <div>
+            <h3>대표실</h3>
+            <p class="muted">김보경 대표가 직접 처리할 일만 모았어요</p>
+          </div>
+          <span class="soft-pill" id="presidentCount">–</span>
+        </div>
+        <div class="progress"><span id="presidentBar" style="width:0%"></span></div>
+        <ul class="todo-list" id="presidentList"></ul>
+        <form class="add-row" id="presidentForm">
+          <input id="presidentInput" type="text" autocomplete="off" maxlength="120" placeholder="대표님 몫으로 할 일 추가 (예: 문학관 결과 확인)">
+          <button type="submit" class="add-btn">추가</button>
+        </form>
+      </div>
+      <aside class="card note">
+        <h4><span class="chip-av a-lavender" style="width:18px;height:18px">ㅎ</span> 해이의 한마디</h4>
+        <p id="haeyiNote">해이의 최근 보고를 불러오는 중이에요.</p>
+        <p class="who" id="haeyiNoteTime"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 인스타 · 뮤즈 -->
+  <section class="view" data-view="instagram" role="tabpanel">
+    <div class="card view-card">
+      <div class="view-head">
+        <div>
+          <h3>인스타 · 뮤즈</h3>
+          <p class="muted">@chezbo_lazybo 콘텐츠 보드 · 단계를 눌러 진행 상태를 바꿔요</p>
+        </div>
+        <span class="soft-pill" id="igSummary">–</span>
+      </div>
+      <div class="board" id="igBody"></div>
+      <form class="add-row" id="igForm">
+        <input id="igInput" type="text" autocomplete="off" maxlength="120" placeholder="새 콘텐츠 카드 (예: 12/20 릴스 · 크리스마스 준비)">
+        <button type="submit" class="add-btn">카드 추가</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 블로그 · 버드 -->
+  <section class="view" data-view="blog" role="tabpanel">
+    <div class="card view-card">
+      <div class="view-head">
+        <div>
+          <h3>블로그 · 버드</h3>
+          <p class="muted">「보덕이의 나태한 블로그」 글감·초안·임시저장 현황</p>
+        </div>
+        <span class="soft-pill" id="blogSummary">–</span>
+      </div>
+      <div class="board" id="blogBody"></div>
+      <form class="add-row" id="blogForm">
+        <input id="blogInput" type="text" autocomplete="off" maxlength="120" placeholder="새 글감 (예: 겨울 빈티지 카메라 이야기)">
+        <button type="submit" class="add-btn">글감 추가</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 일상 · 해이 -->
+  <section class="view" data-view="daily" role="tabpanel">
+    <div class="card view-card">
+      <div class="view-head">
+        <div>
+          <h3>일상 · 해이</h3>
+          <p class="muted">해강이 오감놀이 · 가계부 · 채용 모니터링 · 일정 팔로우업</p>
+        </div>
+        <span class="soft-pill" id="dailySummary">–</span>
+      </div>
+      <div class="daily-grid" id="dailyBody"></div>
+      <form class="add-row" id="dailyForm">
+        <select id="dailyGroup" aria-label="분류 선택">
+          <option value="오감놀이">오감놀이</option>
+          <option value="가계부">가계부</option>
+          <option value="채용">채용</option>
+          <option value="일정">일정</option>
+        </select>
+        <input id="dailyInput" type="text" autocomplete="off" maxlength="120" placeholder="해이에게 맡길 일 (예: 다음 주 예방접종 일정 확인)">
+        <button type="submit" class="add-btn">추가</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <b>Atelier de Jackie</b> · 김보경 대표의 1인 AI 오피스<br>
+    Firestore 실시간 동기화 · 해이(피클) · 뮤즈 · 챗지피티 · 버드
+  </footer>
+</main>
+
+<!-- AI 연동 가이드 -->
+<div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="guideTitle">AI 연동 가이드</h3>
+        <p class="muted">뮤즈·챗지피티·버드가 같은 Firestore에 붙을 때 참고하는 문서</p>
+      </div>
+      <button class="icon-btn" data-action="close-guide" aria-label="닫기" style="margin-left:auto">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h4>1 · 오피스 기본 정보</h4>
+        <table class="col-table">
+          <tr><th style="width:34%">Firebase 프로젝트</th><td><code>atelier-de-jackie</code></td></tr>
+          <tr><th>Firestore</th><td><code>(default)</code> · 리전 <code>asia-northeast3</code>(서울) 권장</td></tr>
+          <tr><th>웹 앱</th><td>GitHub Pages 정적 호스팅 · 빌드 도구 없음</td></tr>
+          <tr><th>접속 방식</th><td>Firebase JS SDK v10 (CDN ESM) 또는 Firestore REST API</td></tr>
+        </table>
+        <p style="margin-top:8px">아래 <code>firebaseConfig</code>는 브라우저에 공개되는 클라이언트 설정이에요. 다른 AI도 같은 값을 그대로 쓰면 같은 오피스에 연결됩니다.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-action="copy" data-copy="code-config">복사</button>
+          <pre id="code-config">const firebaseConfig = {
+  apiKey: "AIzaSyAwK_ZD5tUIyi8n7OCiR4Odjv2cuHVmpIE",
+  authDomain: "atelier-de-jackie.firebaseapp.com",
+  projectId: "atelier-de-jackie",
+  storageBucket: "atelier-de-jackie.firebasestorage.app",
+  messagingSenderId: "118607835222",
+  appId: "1:118607835222:web:2e8d36c72fb3b5616dcbf7"
+};</pre>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>2 · 컬렉션 구조</h4>
+        <table class="col-table">
+          <tr><th style="width:30%">컬렉션</th><th>필드</th></tr>
+          <tr>
+            <td><code>agents</code><br><span class="tag-inline">haeyi · muse · chatgpt · bird</span></td>
+            <td><code>name</code> · <code>role</code> · <code>status</code>(<code>working</code>/<code>idle</code>/<code>done</code>) · <code>currentTask</code> · <code>accent</code> · <code>updatedAt</code></td>
+          </tr>
+          <tr>
+            <td><code>messages</code><br><span class="tag-inline">자동 ID</span></td>
+            <td><code>sender</code>(<code>president</code>/<code>haeyi</code>/<code>muse</code>/<code>chatgpt</code>/<code>bird</code>) · <code>senderName</code> · <code>text</code> · <code>type</code>(<code>chat</code>/<code>system</code>) · <code>createdAt</code>(Timestamp)</td>
+          </tr>
+          <tr>
+            <td><code>tasks</code><br><span class="tag-inline">자동 ID</span></td>
+            <td><code>board</code>(<code>president</code>/<code>instagram</code>/<code>blog</code>/<code>daily</code>) · <code>group</code>(일상 분류) · <code>title</code> · <code>stage</code> · <code>check</code>(더블체크) · <code>done</code> · <code>createdAt</code> · <code>updatedAt</code></td>
+          </tr>
+          <tr>
+            <td><code>meta/atelier</code></td>
+            <td><code>seeded</code> · <code>version</code> · <code>seededAt</code> — 첫 시딩 여부 기록</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <h4>3 · 문서 예시 — <code>agents/muse</code></h4>
+        <div class="code-wrap">
+          <button class="copy-btn" data-action="copy" data-copy="code-agent">복사</button>
+          <pre id="code-agent">{
+  "name": "뮤즈 (Muse)",
+  "role": "인스타그램 @chezbo_lazybo 콘텐츠 매니저",
+  "status": "working",
+  "currentTask": "12/17 릴스 캡션 다듬는 중",
+  "accent": "pink",
+  "updatedAt": "2026-12-16T14:25:00Z"
+}</pre>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>4 · Firestore REST API</h4>
+        <p>API 키를 <code>?key=</code>에 붙여 호출합니다. 읽기·쓰기 모두 가능한 테스트 모드 규칙이 적용되어 있어요.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-action="copy" data-copy="code-rest-get">복사</button>
+          <pre id="code-rest-get"># 메시지 읽기 (최근 20개)
+GET https://firestore.googleapis.com/v1/projects/atelier-de-jackie/databases/(default)/documents/messages?pageSize=20&key=API_KEY</pre>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" data-action="copy" data-copy="code-rest-post">복사</button>
+          <pre id="code-rest-post"># 메시지 보내기
+POST https://firestore.googleapis.com/v1/projects/atelier-de-jackie/databases/(default)/documents/messages?key=API_KEY
+Content-Type: application/json
+
+{
+  "fields": {
+    "sender":     { "stringValue": "muse" },
+    "senderName": { "stringValue": "뮤즈 (Muse)" },
+    "text":       { "stringValue": "릴스 캡션 2안 확정했어요!" },
+    "type":       { "stringValue": "chat" },
+    "createdAt":  { "timestampValue": "2026-12-16T14:30:00Z" }
+  }
+}</pre>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" data-action="copy" data-copy="code-rest-patch">복사</button>
+          <pre id="code-rest-patch"># 내 상태 바꾸기 (agents/muse)
+PATCH https://firestore.googleapis.com/v1/projects/atelier-de-jackie/databases/(default)/documents/agents/muse?key=API_KEY&updateMask.fieldPaths=status&updateMask.fieldPaths=currentTask
+Content-Type: application/json
+
+{
+  "fields": {
+    "status":      { "stringValue": "done" },
+    "currentTask": { "stringValue": "릴스 캡션 2안 확정 완료" }
+  }
+}</pre>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>5 · 보안 규칙 참고</h4>
+        <p>지금은 누구나 읽고 쓸 수 있는 <b>테스트 모드</b>예요. 주소를 아는 사람은 메모를 남길 수 있으니, 필요하면 Firebase 콘솔 → Firestore Database → 규칙에서 아래처럼 기간을 정해 제한하세요.</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-action="copy" data-copy="code-rules">복사</button>
+          <pre id="code-rules">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read: if true;
+      allow write: if request.time < timestamp.date(2027, 3, 1);
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 상태 변경 시트 -->
+<div class="overlay" id="statusOverlay" role="dialog" aria-modal="true" aria-labelledby="statusTitle">
+  <div class="modal sheet">
+    <div class="modal-head">
+      <div>
+        <h3 id="statusTitle">상태 변경</h3>
+        <p class="muted" id="statusSub">지금 무슨 일을 하고 있는지 알려 주세요</p>
+      </div>
+      <button class="icon-btn" data-action="close-status" aria-label="닫기" style="margin-left:auto">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="status-options" id="statusOptions"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+/* =========================================================================
+   Atelier de Jackie — 김보경 대표의 1인 AI 오피스
+   GitHub Pages 정적 호스팅 + Firebase Firestore 실시간 동기화
+   ========================================================================= */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAwK_ZD5tUIyi8n7OCiR4Odjv2cuHVmpIE",
+  authDomain: "atelier-de-jackie.firebaseapp.com",
+  projectId: "atelier-de-jackie",
+  storageBucket: "atelier-de-jackie.firebasestorage.app",
+  messagingSenderId: "118607835222",
+  appId: "1:118607835222:web:2e8d36c72fb3b5616dcbf7",
+  measurementId: "G-71TVRQG71M"
+};
+
+const SDK = "https://www.gstatic.com/firebasejs/10.14.1";
+
+/* ---------- 상수 ---------- */
+const TZ = "Asia/Seoul";
+const STATUS = {
+  working: { label: "일하는 중", cls: "working", note: "지금 작업 중" },
+  idle:    { label: "대기",     cls: "idle",    note: "다음 지시를 기다려요" },
+  done:    { label: "완료",     cls: "done",    note: "오늘 몫 끝" }
+};
+const AGENT_META = {
+  haeyi:   { name: "해이 (피클)",      initial: "ㅎ", role: "일상 팔로우업 · 오피스 상태 보고", accent: "lavender" },
+  muse:    { name: "뮤즈 (Muse)",      initial: "M", role: "인스타그램 콘텐츠 매니저",        accent: "pink" },
+  chatgpt: { name: "챗지피티 (ChatGPT)", initial: "C", role: "콘텐츠 내용 더블체크",           accent: "mint" },
+  bird:    { name: "버드 (Naver Bird)", initial: "B", role: "블로그 제작 · 자동 임시저장",     accent: "sky" }
+};
+const SENDERS = [
+  { id: "president", name: "대표(나)", initial: "대", accent: "lavender" },
+  { id: "haeyi",     name: "해이",     initial: "ㅎ", accent: "lavender" },
+  { id: "muse",      name: "뮤즈",     initial: "M", accent: "pink" },
+  { id: "chatgpt",   name: "챗지피티", initial: "C", accent: "mint" },
+  { id: "bird",      name: "버드",     initial: "B", accent: "sky" }
+];
+const TAGS = ["오늘 할 일 완료!", "인수인계 확인", "더블체크 요청", "임시저장 완료", "수고했어요 🌸"];
+const IG_STAGES = ["기획", "제작", "더블체크", "발행"];
+const BLOG_STAGES = ["글감", "초안", "임시저장", "발행"];
+const DAILY_GROUPS = [
+  { key: "오감놀이", emoji: "🧸" },
+  { key: "가계부",   emoji: "💳" },
+  { key: "채용",     emoji: "📑" },
+  { key: "일정",     emoji: "🗓️" }
+];
+
+const SEED_AGENTS = [
+  { id: "haeyi",   status: "working", currentTask: "해강이 오늘의 오감놀이 4종 정리 · 가계부 잔액 대조 중" },
+  { id: "muse",    status: "working", currentTask: "12/17 릴스 ‘해강이의 첫 겨울 산책’ 캡션 다듬는 중" },
+  { id: "chatgpt", status: "done",    currentTask: "뮤즈 캡션 3안 검수 완료 — 2안 추천" },
+  { id: "bird",    status: "working", currentTask: "블로그 ‘4개월 아기 겨울 실내놀이’ 초안 → 임시저장 진행 중" }
+];
+const SEED_MESSAGES = [
+  { sender: "haeyi", senderName: "해이 (피클)", type: "system", ago: 62, text: "아틀리에 드 재키가 문을 열었어요. 오늘부터 저 해이가 대표님의 일상과 오피스 상태를 가장 가까이에서 챙길게요." },
+  { sender: "muse", senderName: "뮤즈 (Muse)", type: "chat", ago: 54, text: "12/17 릴스 「해강이의 첫 겨울 산책」 캡션 3안 올렸어요. 톤은 육아 일기 쪽으로 잡았고 해시태그는 저장이 잘 되는 것들로 골랐습니다. 챗지피티 더블체크 부탁드려요!" },
+  { sender: "chatgpt", senderName: "챗지피티 (ChatGPT)", type: "chat", ago: 47, text: "캡션 3안 검수 끝났어요. 2안이 가장 자연스럽고, 1안의 ‘완벽한’ 같은 표현은 조금 줄였습니다. 광고성 문구는 없어서 그대로 가도 됩니다." },
+  { sender: "bird", senderName: "버드 (Naver Bird)", type: "chat", ago: 39, text: "블로그 「4개월 아기 겨울 실내놀이 5가지」 초안 작성했고 네이버에 임시저장까지 해 뒀어요. 사진은 대표님이 고르신 4장으로 배치했습니다." },
+  { sender: "haeyi", senderName: "해이 (피클)", type: "chat", ago: 30, text: "대표님, 오늘 챙길 것 정리해 뒀어요 — ① 문학관 서류전형 결과 확인 ② 해강이 오감놀이 4종 ③ 이번 주 지출 정리. 대표실 탭에 올려 두었습니다." },
+  { sender: "president", senderName: "대표(나)", type: "chat", ago: 12, text: "다들 수고했어요 🌸 오늘은 이 정도면 충분해요. 내일 아침에 오감놀이부터 볼게요." }
+];
+const SEED_TASKS = [
+  { board: "president", title: "국립한국문학관 서류전형 결과 확인 (오늘 발표)", done: false, ago: 60 },
+  { board: "president", title: "해강이 오감놀이 4종 중 2종 골라 같이 놀아주기", done: false, ago: 59 },
+  { board: "president", title: "롯데백화점 앰배서더 3기 활동 일정 캘린더에 등록", done: false, ago: 58 },
+  { board: "president", title: "해강이 턱받이 6개 구매 완료", done: true, ago: 57 },
+  { board: "instagram", title: "12/17 릴스 · 해강이의 첫 겨울 산책", stage: "더블체크", check: "확인 완료", ago: 56 },
+  { board: "instagram", title: "육아 일상 카드뉴스 · 엄마의 하루 3장", stage: "제작", check: "대기", ago: 55 },
+  { board: "instagram", title: "12월 피드 · 크리스마스 무드 컷", stage: "기획", check: "대기", ago: 54 },
+  { board: "blog", title: "4개월 아기 겨울 실내놀이 5가지", stage: "임시저장", ago: 53 },
+  { board: "blog", title: "2026년을 보내며 · 재키의 기록", stage: "초안", ago: 52 },
+  { board: "blog", title: "빈티지 카메라 한 대와 겨울", stage: "글감", ago: 51 },
+  { board: "daily", group: "오감놀이", title: "해강이 오감놀이 — 촉감·청각 놀이 4종 준비", done: false, ago: 50 },
+  { board: "daily", group: "가계부", title: "12월 셋째 주 지출 정리 · 통장 잔액 대조", done: false, ago: 49 },
+  { board: "daily", group: "채용", title: "문화예술기관 채용공고 3건 모니터링", done: false, ago: 48 },
+  { board: "daily", group: "일정", title: "이번 주 가족 일정 · 예방접종 차수 확인", done: true, ago: 47 }
+];
+
+/* ---------- 유틸 ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const toDate = (v) => {
+  if (!v) return null;
+  if (typeof v.toDate === "function") return v.toDate();
+  if (v instanceof Date) return v;
+  if (typeof v === "number") return new Date(v);
+  if (typeof v.seconds === "number") return new Date(v.seconds * 1000);
+  const d = new Date(v);
+  return isNaN(d.getTime()) ? null : d;
+};
+const fmtTime = (v) => {
+  const d = toDate(v); if (!d) return "";
+  return new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }).format(d);
+};
+const dayKey = (d) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: TZ }).format(d);
+const fmtDay = (d) => {
+  const s = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short", timeZone: TZ }).format(d);
+  return dayKey(d) === dayKey(new Date()) ? "오늘 · " + s : s;
+};
+const relTime = (v) => {
+  const d = toDate(v); if (!d) return "";
+  const mins = Math.round((Date.now() - d.getTime()) / 60000);
+  if (mins < 1) return "방금 전";
+  if (mins < 60) return mins + "분 전";
+  if (mins < 1440) return Math.floor(mins / 60) + "시간 전";
+  return new Intl.DateTimeFormat("ko-KR", { month: "numeric", day: "numeric", timeZone: TZ }).format(d);
+};
+const uid = () => "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const isToday = (v) => { const d = toDate(v); return !!d && dayKey(d) === dayKey(new Date()); };
+
+/* ---------- 상태 ---------- */
+const LS_KEY = "atelier-de-jackie-local-v1";
+const state = {
+  mode: "connecting",          // connecting | live | local
+  agents: [],
+  messages: [],
+  tasks: [],
+  tab: "chat",
+  sender: "president",
+  sheetAgent: null,
+  fsError: null,
+  seeding: false,
+  seeded: false
+};
+let db = null;
+let FB = null;
+
+/* ---------- 렌더 ---------- */
+function renderAll() {
+  renderHeader();
+  renderMetrics();
+  renderChips();
+  renderSenders();
+  renderChat();
+  renderFloor();
+  renderPresident();
+  renderInstagram();
+  renderBlog();
+  renderDaily();
+  renderConn();
+}
+
+function renderConn() {
+  const pill = $("#connPill"), pillText = $("#connText");
+  const live = $("#livePill"), liveText = $("#liveText");
+  const label = state.mode === "live" ? "실시간 연결" : state.mode === "local" ? "예시 모드" : "연결 중…";
+  if (pill) pill.dataset.state = state.mode;
+  if (pillText) pillText.textContent = label;
+  if (live) live.dataset.state = state.mode;
+  if (liveText) liveText.textContent = state.mode === "live" ? "LIVE" : state.mode === "local" ? "LOCAL" : "연결 중";
+}
+
+function counts() {
+  const working = state.agents.filter((a) => a.status === "working").length;
+  const total = state.agents.length || 4;
+  const todayTasks = state.tasks.filter((t) => isToday(t.createdAt)).length;
+  const mine = state.tasks.filter((t) => t.board === "president" && !t.done).length;
+  const memos = state.messages.filter((m) => isToday(m.createdAt)).length;
+  return { working, total, todayTasks, mine, memos };
+}
+
+function renderHeader() {
+  const c = counts();
+  const w = $("#hdrWorking");
+  if (w) w.textContent = state.agents.length ? String(c.working) : "–";
+  const t = $("#hdrToday");
+  if (t) t.textContent = "오늘 맡긴 일 " + (state.agents.length ? c.todayTasks : "–");
+}
+
+function renderMetrics() {
+  const el = $("#metrics"); if (!el) return;
+  const c = counts();
+  const num = (v, sub) => state.agents.length ? `${v}${sub ? `<em>${sub}</em>` : ""}` : "–";
+  el.innerHTML = [
+    `<div class="metric"><span class="metric-num">${num(c.working, "/" + c.total)}</span><span class="metric-label">일하는 중</span></div>`,
+    `<div class="metric"><span class="metric-num">${num(c.todayTasks)}</span><span class="metric-label">오늘 맡긴 일</span></div>`,
+    `<div class="metric"><span class="metric-num">${num(c.mine)}</span><span class="metric-label">내 차례</span></div>`,
+    `<div class="metric"><span class="metric-num">${num(c.memos)}</span><span class="metric-label">협업 메모</span></div>`
+  ].join("");
+}
+
+function renderChips() {
+  const el = $("#agentChips"); if (!el) return;
+  if (!state.agents.length) {
+    el.innerHTML = Object.keys(AGENT_META).map((id) => `<span class="chip skeleton">${esc(AGENT_META[id].name)} 불러오는 중</span>`).join("");
+    return;
+  }
+  el.innerHTML = state.agents.map((a) => {
+    const m = AGENT_META[a.id] || { name: a.name || a.id, initial: "·", accent: "sky" };
+    const st = STATUS[a.status] || STATUS.idle;
+    return `<button class="chip a-${esc(m.accent)} is-${st.cls}" data-action="open-status" data-id="${esc(a.id)}" title="${esc(m.role)} 상태 바꾸기">
+      <span class="chip-av">${esc(m.initial)}</span>
+      <span class="chip-name">${esc(m.name)}</span>
+      <span class="chip-st"><i></i>${esc(st.label)}</span>
+    </button>`;
+  }).join("");
+}
+
+function renderSenders() {
+  const el = $("#senderRow"); if (!el) return;
+  el.innerHTML = SENDERS.map((s) =>
+    `<button type="button" class="sender ${s.id === state.sender ? "is-active" : ""}" data-action="sender" data-id="${s.id}"><i>${esc(s.initial)}</i>${esc(s.name)}</button>`
+  ).join("");
+  const input = $("#msgInput");
+  if (input) input.placeholder = `${senderName(state.sender)} 이름으로 협업 메모를 남기세요`;
+}
+
+function senderName(id) {
+  if (id === "president") return "대표(나)";
+  return (AGENT_META[id] && AGENT_META[id].name) || id;
+}
+
+function renderChat() {
+  const body = $("#chatBody"); if (!body) return;
+  const nearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 140;
+  const msgs = [...state.messages].sort((a, b) => ((toDate(a.createdAt) || 0) - (toDate(b.createdAt) || 0)));
+  if (!msgs.length) {
+    body.innerHTML = `<div class="empty">${state.mode === "connecting" ? "협업 메모를 불러오는 중이에요…" : "아직 메모가 없어요. 아래에서 첫 메모를 남겨 보세요."}</div>`;
+    return;
+  }
+  let html = "";
+  let lastDay = "";
+  for (const m of msgs) {
+    const d = toDate(m.createdAt) || new Date();
+    const k = dayKey(d);
+    if (k !== lastDay) { lastDay = k; html += `<div class="day-div"><span>${esc(fmtDay(d))}</span></div>`; }
+    const meta = m.sender === "president"
+      ? { name: "대표(나)", initial: "대", accent: "lavender" }
+      : (AGENT_META[m.sender] || { name: m.senderName || m.sender, initial: "·", accent: "sky" });
+    html += `<div class="msg a-${meta.accent} ${m.sender === "president" ? "is-me" : ""}">
+      <div class="msg-av">${esc(meta.initial)}</div>
+      <div class="msg-col">
+        <span class="msg-name">${esc(m.senderName || meta.name)}${m.type === "system" ? "<em>시스템</em>" : ""}</span>
+        <div class="bubble">${esc(m.text)}</div>
+        <span class="msg-time">${esc(fmtTime(m.createdAt))}</span>
+      </div>
+    </div>`;
+  }
+  body.innerHTML = html;
+  if (nearBottom) body.scrollTop = body.scrollHeight;
+}
+
+function renderFloor() {
+  const wrap = $("#floorWrap"); if (!wrap) return;
+  const c = counts();
+  const sum = $("#floorSummary");
+  if (sum) sum.textContent = state.agents.length ? `근무 중 ${c.working}명 · 내 차례 ${c.mine}건` : "–";
+
+  const ceo = `<div class="room ceo">
+    <span class="room-label">CEO OFFICE · 대표실</span>
+    <div class="ceo-inner">
+      <div class="ceo-av">🌸</div>
+      <div>
+        <h4>김보경 대표</h4>
+        <p class="room-task">${c.mine ? `직접 처리할 일 ${c.mine}건이 기다리고 있어요` : "오늘 대표님 몫은 모두 끝났어요"}</p>
+      </div>
+      <div class="ceo-stats">
+        <span class="mini-stat">내 차례 <b>${state.agents.length ? c.mine : "–"}</b></span>
+        <span class="mini-stat">협업 메모 <b>${state.agents.length ? c.memos : "–"}</b></span>
+      </div>
+    </div>
+  </div>`;
+
+  const desks = state.agents.map((a) => {
+    const m = AGENT_META[a.id] || { name: a.name || a.id, initial: "·", accent: "sky", role: "" };
+    const st = STATUS[a.status] || STATUS.idle;
+    return `<div class="desk" role="button" tabindex="0" data-action="open-status" data-id="${esc(a.id)}">
+      <div class="desk-top">
+        <div class="desk-av a-${esc(m.accent)}">${esc(m.initial)}</div>
+        <div class="desk-id"><h4>${esc(m.name)}</h4><p>${esc(m.role)}</p></div>
+        <span class="status-pill ${st.cls}"><i></i>${esc(st.label)}</span>
+      </div>
+      <div class="desk-screen">
+        <span class="screen-label">지금 하는 일</span>
+        <p>${esc(a.currentTask || "아직 배정된 작업이 없어요")}</p>
+      </div>
+      <div class="desk-foot"><span>업데이트 ${esc(relTime(a.updatedAt) || "방금 전")}</span><span>상태 변경 ›</span></div>
+    </div>`;
+  }).join("");
+
+  wrap.innerHTML = ceo + `<div class="desk-grid">${desks || `<div class="empty">AI 데스크를 불러오는 중이에요…</div>`}</div>`;
+}
+
+function sortTasks(list) {
+  return [...list].sort((a, b) => {
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    return (toDate(a.createdAt) || 0) - (toDate(b.createdAt) || 0);
+  });
+}
+
+function renderPresident() {
+  const list = $("#presidentList"); if (!list) return;
+  const items = sortTasks(state.tasks.filter((t) => t.board === "president"));
+  const open = items.filter((t) => !t.done).length;
+  const c = $("#presidentCount");
+  if (c) c.textContent = state.agents.length ? (items.length ? `${open}건 남음 · 전체 ${items.length}건` : "등록된 일 없음") : "–";
+  const bar = $("#presidentBar");
+  if (bar) bar.style.width = items.length ? `${Math.round((items.length - open) / items.length * 100)}%` : "0%";
+
+  list.innerHTML = items.length
+    ? items.map((t) => `<li class="todo ${t.done ? "done" : ""}">
+        <button class="check" data-action="toggle-task" data-id="${esc(t.id)}" aria-label="${t.done ? "완료 취소" : "완료 체크"}"></button>
+        <div class="todo-main">
+          <p>${esc(t.title)}</p>
+          <span class="todo-meta">해이 · ${esc(relTime(t.createdAt))}</span>
+        </div>
+        <button class="icon-btn" data-action="del-task" data-id="${esc(t.id)}" aria-label="삭제">✕</button>
+      </li>`).join("")
+    : `<li class="empty">대표님 몫으로 할 일을 추가해 보세요.</li>`;
+
+  const note = $("#haeyiNote");
+  const noteTime = $("#haeyiNoteTime");
+  if (note) {
+    const haeyiMsgs = state.messages.filter((m) => m.sender === "haeyi").sort((a, b) => (toDate(b.createdAt) || 0) - (toDate(a.createdAt) || 0));
+    note.textContent = haeyiMsgs.length ? haeyiMsgs[0].text : "아직 해이의 보고가 없어요.";
+    if (noteTime) noteTime.textContent = haeyiMsgs.length ? `해이 (피클) · ${relTime(haeyiMsgs[0].createdAt)}` : "";
+  }
+}
+
+function stepper(stages, current, id, board) {
+  return `<div class="steps">` + stages.map((s, i) => {
+    const cls = s === current ? "is-now" : (stages.indexOf(current) > i ? "is-done" : "");
+    const arrow = i < stages.length - 1 ? `<span class="step-arrow">›</span>` : "";
+    return `<button type="button" class="step ${cls}" data-action="set-stage" data-id="${esc(id)}" data-stage="${esc(s)}" data-board="${board}">${esc(s)}<i></i></button>${arrow}`;
+  }).join("") + `</div>`;
+}
+
+function renderInstagram() {
+  const el = $("#igBody"); if (!el) return;
+  const items = sortTasks(state.tasks.filter((t) => t.board === "instagram"));
+  const ok = items.filter((t) => t.check === "확인 완료").length;
+  const sum = $("#igSummary");
+  if (sum) sum.textContent = items.length ? `콘텐츠 ${items.length}건 · 더블체크 완료 ${ok}건` : "–";
+  el.innerHTML = items.length ? items.map((t) => `<article class="item-card">
+      <div class="item-thumb">🎬</div>
+      <div class="item-body">
+        <div class="item-head">
+          <h4>${esc(t.title)}</h4>
+          <button class="icon-btn" data-action="del-task" data-id="${esc(t.id)}" aria-label="삭제">✕</button>
+        </div>
+        ${stepper(IG_STAGES, t.stage || "기획", t.id, "instagram")}
+        <div class="item-foot">
+          <button class="check-pill ${t.check === "확인 완료" ? "is-ok" : ""}" data-action="toggle-check" data-id="${esc(t.id)}">${t.check === "확인 완료" ? "✓ 챗지피티 확인 완료" : "챗지피티 더블체크 대기"}</button>
+          <span class="item-time">뮤즈 · ${esc(relTime(t.updatedAt || t.createdAt))}</span>
+        </div>
+      </div>
+    </article>`).join("")
+    : `<div class="empty">아직 콘텐츠 카드가 없어요. 아래에서 첫 카드를 추가해 보세요.</div>`;
+}
+
+function renderBlog() {
+  const el = $("#blogBody"); if (!el) return;
+  const items = sortTasks(state.tasks.filter((t) => t.board === "blog"));
+  const drafts = items.filter((t) => t.stage === "임시저장").length;
+  const sum = $("#blogSummary");
+  if (sum) sum.textContent = items.length ? `글 ${items.length}건 · 임시저장 ${drafts}건` : "–";
+  el.innerHTML = items.length ? items.map((t) => `<article class="item-card">
+      <div class="item-thumb">📓</div>
+      <div class="item-body">
+        <div class="item-head">
+          <h4>${esc(t.title)}</h4>
+          <button class="icon-btn" data-action="del-task" data-id="${esc(t.id)}" aria-label="삭제">✕</button>
+        </div>
+        ${stepper(BLOG_STAGES, t.stage || "글감", t.id, "blog")}
+        <div class="item-foot">
+          <span class="check-pill ${t.stage === "임시저장" || t.stage === "발행" ? "is-ok" : ""}">${t.stage === "임시저장" ? "네이버 임시저장 완료" : t.stage === "발행" ? "발행 완료" : "버드 작업 대기"}</span>
+          <span class="item-time">버드 · ${esc(relTime(t.updatedAt || t.createdAt))}</span>
+        </div>
+      </div>
+    </article>`).join("")
+    : `<div class="empty">아직 글감이 없어요. 아래에서 첫 글감을 추가해 보세요.</div>`;
+}
+
+function renderDaily() {
+  const el = $("#dailyBody"); if (!el) return;
+  const items = state.tasks.filter((t) => t.board === "daily");
+  const open = items.filter((t) => !t.done).length;
+  const sum = $("#dailySummary");
+  if (sum) sum.textContent = items.length ? `할 일 ${open}건 남음 · 전체 ${items.length}건` : "–";
+
+  el.innerHTML = DAILY_GROUPS.map((g) => {
+    const rows = sortTasks(items.filter((t) => t.group === g.key));
+    const done = rows.filter((t) => t.done).length;
+    return `<section class="daily-card">
+      <div class="daily-head">
+        <span class="daily-emoji">${g.emoji}</span>
+        <h4>${esc(g.key)}</h4>
+        <span class="daily-count">${rows.length ? `${done}/${rows.length}` : "–"}</span>
+      </div>
+      <div class="daily-list">
+        ${rows.length ? rows.map((t) => `<div class="daily-item ${t.done ? "done" : ""}">
+          <button class="check" data-action="toggle-task" data-id="${esc(t.id)}" aria-label="${t.done ? "완료 취소" : "완료 체크"}"></button>
+          <p>${esc(t.title)}</p>
+          <button class="icon-btn" data-action="del-task" data-id="${esc(t.id)}" aria-label="삭제">✕</button>
+        </div>`).join("") : `<p class="muted" style="padding:6px 0">아직 등록된 일이 없어요.</p>`}
+      </div>
+    </section>`;
+  }).join("");
+}
+
+/* ---------- 데이터 쓰기 ---------- */
+function saveLocal() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify({ agents: state.agents, messages: state.messages, tasks: state.tasks }));
+  } catch (e) { /* 저장 불가 환경 무시 */ }
+}
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.tasks)) return false;
+    state.agents = data.agents || [];
+    state.messages = data.messages || [];
+    state.tasks = data.tasks || [];
+    return true;
+  } catch (e) { return false; }
+}
+function seedLocal() {
+  if (state.agents.length && state.tasks.length) return;
+  const now = Date.now();
+  state.agents = SEED_AGENTS.map((a) => Object.assign({}, AGENT_META[a.id], { id: a.id, status: a.status, currentTask: a.currentTask, updatedAt: new Date(now - 9 * 60000) }));
+  state.messages = SEED_MESSAGES.map((m) => Object.assign({}, m, { id: uid(), createdAt: new Date(now - m.ago * 60000) }));
+  state.tasks = SEED_TASKS.map((t) => Object.assign({}, t, { id: uid(), createdAt: new Date(now - (t.ago || 30) * 60000), updatedAt: new Date(now - (t.ago || 30) * 60000) }));
+  saveLocal();
+}
+
+async function addMessage(text) {
+  const sender = state.sender;
+  const senderNm = senderName(sender);
+  if (state.mode === "live" && db && FB) {
+    try {
+      await FB.addDoc(FB.collection(db, "messages"), {
+        sender, senderName: senderNm, text, type: "chat", createdAt: FB.Timestamp.now()
+      });
+      return true;
+    } catch (e) { handleFsError(e); }
+  }
+  state.messages.push({ id: uid(), sender, senderName: senderNm, text, type: "chat", createdAt: new Date() });
+  saveLocal(); renderAll(); return true;
+}
+
+async function addTask(board, data) {
+  const base = Object.assign({ board, done: false }, data);
+  if (state.mode === "live" && db && FB) {
+    try {
+      await FB.addDoc(FB.collection(db, "tasks"), Object.assign({}, base, { createdAt: FB.Timestamp.now(), updatedAt: FB.Timestamp.now() }));
+      return true;
+    } catch (e) { handleFsError(e); return false; }
+  }
+  const now = new Date();
+  state.tasks.push(Object.assign({}, base, { id: uid(), createdAt: now, updatedAt: now }));
+  saveLocal(); renderAll(); return true;
+}
+
+async function patchTask(id, patch) {
+  if (state.mode === "live" && db && FB) {
+    try {
+      await FB.updateDoc(FB.doc(db, "tasks", id), Object.assign({}, patch, { updatedAt: FB.Timestamp.now() }));
+      return true;
+    } catch (e) { handleFsError(e); return false; }
+  }
+  const t = state.tasks.find((x) => x.id === id);
+  if (t) { Object.assign(t, patch, { updatedAt: new Date() }); saveLocal(); renderAll(); }
+  return true;
+}
+
+async function removeTask(id) {
+  if (state.mode === "live" && db && FB) {
+    try { await FB.deleteDoc(FB.doc(db, "tasks", id)); return true; }
+    catch (e) { handleFsError(e); return false; }
+  }
+  state.tasks = state.tasks.filter((t) => t.id !== id);
+  saveLocal(); renderAll(); return true;
+}
+
+async function setAgentStatus(id, status) {
+  const label = (STATUS[status] || STATUS.idle).label;
+  if (state.mode === "live" && db && FB) {
+    try {
+      await FB.updateDoc(FB.doc(db, "agents", id), { status, updatedAt: FB.Timestamp.now() });
+      toast(`${senderName(id)} 상태를 ‘${label}’로 바꿨어요`);
+      return;
+    } catch (e) { handleFsError(e); }
+  }
+  const a = state.agents.find((x) => x.id === id);
+  if (a) { a.status = status; a.updatedAt = new Date(); saveLocal(); renderAll(); }
+  toast(`${senderName(id)} 상태를 ‘${label}’로 바꿨어요`);
+}
+
+/* ---------- Firebase ---------- */
+function subscribe() {
+  const { collection, onSnapshot } = FB;
+  onSnapshot(collection(db, "agents"),
+    (snap) => {
+      if (snap.empty) { seedIfEmpty(); if (!state.agents.length) return; }
+      state.agents = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      if (state.mode !== "live") { state.mode = "live"; hideBanner(); }
+      renderAll();
+    },
+    (err) => handleFsError(err));
+  onSnapshot(collection(db, "messages"),
+    (snap) => { state.messages = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderAll(); },
+    (err) => handleFsError(err));
+  onSnapshot(collection(db, "tasks"),
+    (snap) => { state.tasks = snap.docs.map((d) => Object.assign({ id: d.id }, d.data())); renderAll(); },
+    (err) => handleFsError(err));
+}
+
+async function seedIfEmpty() {
+  if (state.seeding || state.seeded || !FB || !db) return;
+  state.seeding = true;
+  const { doc, getDoc, setDoc, addDoc, collection, Timestamp } = FB;
+  try {
+    const meta = await getDoc(doc(db, "meta", "atelier"));
+    if (meta.exists() && meta.data() && meta.data().seeded) { state.seeded = true; state.seeding = false; return; }
+    const now = Date.now();
+    for (const a of SEED_AGENTS) {
+      await setDoc(doc(db, "agents", a.id), Object.assign({}, AGENT_META[a.id], {
+        name: AGENT_META[a.id].name,
+        status: a.status,
+        currentTask: a.currentTask,
+        updatedAt: Timestamp.fromMillis(now - 9 * 60000)
+      }), { merge: true });
+    }
+    for (const m of SEED_MESSAGES) {
+      await addDoc(collection(db, "messages"), {
+        sender: m.sender, senderName: m.senderName, text: m.text, type: m.type,
+        createdAt: Timestamp.fromMillis(now - m.ago * 60000)
+      });
+    }
+    for (const t of SEED_TASKS) {
+      const data = { board: t.board, title: t.title, done: !!t.done, createdAt: Timestamp.fromMillis(now - (t.ago || 30) * 60000), updatedAt: Timestamp.fromMillis(now - (t.ago || 30) * 60000) };
+      if (t.group) data.group = t.group;
+      if (t.stage) data.stage = t.stage;
+      if (t.check) data.check = t.check;
+      await addDoc(collection(db, "tasks"), data);
+    }
+    await setDoc(doc(db, "meta", "atelier"), { seeded: true, version: 1, studio: "Atelier de Jackie", seededAt: Timestamp.now() }, { merge: true });
+    state.seeded = true;
+  } catch (e) {
+    handleFsError(e);
+  } finally {
+    state.seeding = false;
+  }
+}
+
+/* ---------- 오류/배너 ---------- */
+function showBanner(kind, detail) {
+  const banner = $("#banner"), body = $("#bannerBody");
+  if (!banner || !body) return;
+  if (kind === "permission") {
+    body.innerHTML = `<strong>Firestore 권한이 없어 실시간 연동이 멈췄어요 (permission-denied)</strong>
+      <p>지금은 예시 데이터로 화면을 보여드리고 있습니다. Firebase 콘솔 → Firestore Database → 규칙에서
+      <code>allow read, write: if true;</code> 를 게시하면 바로 실시간으로 바뀝니다.</p>`;
+  } else {
+    body.innerHTML = `<strong>Firestore에 연결하지 못했어요</strong>
+      <p>네트워크 또는 보안 설정을 확인해 주세요. 지금은 예시 데이터로 동작합니다.${detail ? `<br><code>${esc(String(detail).slice(0, 160))}</code>` : ""}</p>`;
+  }
+  banner.classList.add("is-on");
+}
+function hideBanner() { const b = $("#banner"); if (b) b.classList.remove("is-on"); }
+
+function handleFsError(err) {
+  console.warn("[atelier] firestore error:", err);
+  const code = (err && err.code) || "unknown";
+  const msg = (err && err.message) || "";
+  state.fsError = code;
+  const wasLive = state.mode === "live";
+  state.mode = "local";
+  if (!state.agents.length || !state.tasks.length) seedLocal();
+  showBanner(code.indexOf("permission-denied") >= 0 || /insufficient permissions/i.test(msg) ? "permission" : "generic", msg);
+  renderAll();
+  if (wasLive && state.agents.length) saveLocal();
+}
+
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+function toast(text) {
+  const el = $("#toast"); if (!el) return;
+  el.textContent = text;
+  el.classList.add("is-on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("is-on"), 2200);
+}
+
+/* ---------- UI 이벤트 ---------- */
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tab").forEach((b) => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.dataset.view === tab));
+}
+
+function openStatusSheet(id) {
+  const a = state.agents.find((x) => x.id === id) || SEED_AGENTS.find((x) => x.id === id);
+  if (!a) return;
+  state.sheetAgent = id;
+  const m = AGENT_META[id] || { name: id };
+  $("#statusTitle").textContent = `${m.name} 상태 변경`;
+  $("#statusSub").textContent = "지금 무슨 일을 하고 있는지 알려 주세요";
+  $("#statusOptions").innerHTML = Object.keys(STATUS).map((k) => {
+    const s = STATUS[k];
+    const on = a.status === k;
+    return `<button type="button" class="status-opt ${s.cls} ${on ? "is-on" : ""}" data-action="set-status" data-id="${esc(id)}" data-status="${k}">
+      <i></i>${esc(s.label)}<span class="opt-note">${esc(s.note)}</span>
+    </button>`;
+  }).join("");
+  $("#statusOverlay").classList.add("is-on");
+}
+
+function openGuide() { $("#guideOverlay").classList.add("is-on"); }
+function closeOverlays() {
+  $("#guideOverlay").classList.remove("is-on");
+  $("#statusOverlay").classList.remove("is-on");
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("복사했어요");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("복사했어요"); } catch (e2) { toast("복사하지 못했어요"); }
+    ta.remove();
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-action]");
+  if (el) {
+    const action = el.dataset.action;
+    const id = el.dataset.id;
+    if (action === "tab") { switchTab(el.dataset.tab); return; }
+    if (action === "sender") { state.sender = id; renderSenders(); return; }
+    if (action === "open-guide") { openGuide(); return; }
+    if (action === "close-guide" || action === "close-status") { closeOverlays(); return; }
+    if (action === "close-banner") { hideBanner(); return; }
+    if (action === "open-status") { openStatusSheet(id); return; }
+    if (action === "set-status") {
+      const st = el.dataset.status;
+      closeOverlays();
+      await setAgentStatus(id, st);
+      return;
+    }
+    if (action === "toggle-task") {
+      const t = state.tasks.find((x) => x.id === id);
+      if (t) { await patchTask(id, { done: !t.done }); }
+      return;
+    }
+    if (action === "del-task") {
+      await removeTask(id);
+      toast("삭제했어요");
+      return;
+    }
+    if (action === "set-stage") {
+      await patchTask(id, { stage: el.dataset.stage });
+      return;
+    }
+    if (action === "toggle-check") {
+      const t = state.tasks.find((x) => x.id === id);
+      if (t) await patchTask(id, { check: t.check === "확인 완료" ? "대기" : "확인 완료" });
+      return;
+    }
+    if (action === "copy") {
+      const src = document.getElementById(el.dataset.copy);
+      if (src) await copyText(src.textContent);
+      return;
+    }
+  }
+  // 바깥 클릭으로 닫기
+  if (e.target.classList && e.target.classList.contains("overlay")) closeOverlays();
+});
+
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeOverlays(); });
+
+$("#composerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("#msgInput");
+  const text = (input.value || "").trim();
+  if (!text) { input.focus(); return; }
+  input.value = "";
+  await addMessage(text);
+  const body = $("#chatBody"); if (body) body.scrollTop = body.scrollHeight;
+});
+
+$("#tagRow").innerHTML = TAGS.map((t) => `<button type="button" class="tag" data-action="tag">${esc(t)}</button>`).join("");
+document.addEventListener("click", (e) => {
+  const tag = e.target.closest(".tag");
+  if (!tag) return;
+  const input = $("#msgInput");
+  input.value = input.value ? input.value.replace(/\s*$/, " ") + tag.textContent : tag.textContent;
+  input.focus();
+});
+
+$("#presidentForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("#presidentInput");
+  const title = (input.value || "").trim();
+  if (!title) return;
+  input.value = "";
+  await addTask("president", { title });
+  toast("대표실에 추가했어요");
+});
+
+$("#igForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("#igInput");
+  const title = (input.value || "").trim();
+  if (!title) return;
+  input.value = "";
+  await addTask("instagram", { title, stage: "기획", check: "대기" });
+  toast("콘텐츠 카드를 추가했어요");
+});
+
+$("#blogForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("#blogInput");
+  const title = (input.value || "").trim();
+  if (!title) return;
+  input.value = "";
+  await addTask("blog", { title, stage: "글감" });
+  toast("글감을 추가했어요");
+});
+
+$("#dailyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = $("#dailyInput");
+  const group = $("#dailyGroup").value;
+  const title = (input.value || "").trim();
+  if (!title) return;
+  input.value = "";
+  await addTask("daily", { title, group });
+  toast(`해이에게 ‘${group}’ 일을 맡겼어요`);
+});
+
+/* ---------- 시작 ---------- */
+async function boot() {
+  renderSenders();
+  renderMetrics();
+  renderChips();
+  renderConn();
+  switchTab("chat");
+
+  try {
+    const appMod = await import(`${SDK}/firebase-app.js`);
+    const fsMod = await import(`${SDK}/firebase-firestore.js`);
+    FB = fsMod;
+    const app = appMod.initializeApp(firebaseConfig);
+    db = fsMod.getFirestore(app);
+    subscribe();
+  } catch (e) {
+    console.warn("[atelier] firebase init failed:", e);
+    handleFsError(e);
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
